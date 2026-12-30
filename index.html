@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <title>Layover — A jacket exchange in Dali</title>
+  <meta name="description" content="Leave your jacket at a hostel desk, or book a time to try one on. An interactive clothing exchange prototype for digital nomads in Dali.">
+  <link rel="icon" href="./assets/traveller.png">
+  <link rel="preload" href="./assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./icons.js" defer></script>
+  <script src="./site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header id="top"><div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Layover home">LAYOVER<span> »</span></a>
+  <nav id="navigation" aria-label="Main">
+   <a href="#rail">Find a jacket</a><a href="#how">How it works</a><a href="#popup">Dali pop-up</a><button data-go="host">Host desk</button>
+  </nav>
+  <button class="passes" data-go="passes"><i data-icon="ticket"></i> My passes <span id="count" hidden></span></button>
+  <button id="menu" class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i data-icon="menu"></i></button>
+</div></header>
+<main id="main">
+ <section class="wrap hero">
+  <div class="intro">
+   <div class="place"><i data-icon="map-pin"></i> Dali Old Town, China</div>
+   <h1>One more stop<br>for your <span>jacket.<svg viewBox="0 0 260 19" preserveAspectRatio="none" aria-hidden="true"><path d="M2 17Q85 -9 257 5Q122 8 12 19Z"/></svg></span></h1>
+   <p>Moving on? Leave a jacket at the hostel desk. The next guest can try it on after you’ve checked out.</p>
+   <div class="actions"><a class="btn primary" href="#rail">Find a jacket <i data-icon="arrow-down"></i></a><button class="btn outline" data-go="offer">Pass one on <i data-icon="plus"></i></button></div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+   <div class="sun"></div>
+   <div class="clip"><img src="./assets/dali.png" alt="" fetchpriority="high"></div>
+   <svg viewBox="0 0 540 505" class="route"><path d="M35 101C24 1 174 36 158 66C148 87 96 48 163 31Q250 3 387 49" fill="none" stroke="currentColor" stroke-dasharray="6 7" stroke-width="2" stroke-linecap="round"/></svg>
+   <div class="stamp"><svg viewBox="0 0 120 120"><defs><path id="seal" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><text><textPath href="#seal" textLength="269">WEAR IT AGAIN ✦ PASS IT ON ✦ </textPath></text></svg><b>DALI<br>07</b></div>
+  </div>
+ </section>
+ <div class="arrival"><div class="wrap strip"><strong><i data-icon="store"></i> Old Town Hostel</strong><span><i data-icon="clock-3"></i> Desk hours&nbsp; 08:00 – 20:00</span><span><i data-icon="shirt"></i> Free to take &amp; share</span><button data-go="desk">Desk details <i data-icon="arrow-up-right"></i></button></div></div>
+ <section class="wrap section" id="rail">
+   <div class="headline"><h2>On the rail</h2><div id="filters" role="group" aria-label="Filter by size"></div></div>
+   <div id="items" aria-live="polite"></div>
+   <div class="railinfo"><p><i data-icon="info"></i> Interactive prototype. Bookings stay on this device. No real hostel is contacted.</p><button class="link" data-go="offer">Add a jacket <i data-icon="plus"></i></button></div>
+ </section>
+ <section id="how"><div class="wrap section">
+   <h2>How it works</h2>
+   <div class="trio">
+    <article><div class="mark"></div><h3>Leave it before checkout</h3><p>Tell the desk about the fit and last wash. Agree on a pickup deadline and what happens if no one comes.</p></article>
+    <article><div class="mark"></div><h3>Meet at the rail</h3><p>Book a time, show your code and try the jacket on. If it doesn’t fit, release it for someone else.</p></article>
+    <article><div class="mark"></div><h3>Tell us if you wore it</h3><p>Open your pass after pickup and share how it went. A jacket only gets a second life when someone wears it.</p></article>
+   </div>
+ </div></section>
+ <section class="wrap section venue" id="popup">
+   <div><h2>Dali pop-up</h2><p>A pop-up at a hostel café gives digital nomads a place to work, try on a jacket and pass it on between stays.</p>
+    <div id="views" role="group" aria-label="Choose a view"></div>
+   </div>
+   <figure><img id="venue" alt="Concept model of the outdoor Dali pop-up" src="./assets/entrance.png" loading="lazy"><figcaption id="caption"></figcaption></figure>
+ </section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top">LAYOVER<span> »</span></a><p>Clothing exchange concept · Dali</p><button data-go="reset">Reset demo</button><a href="#top" aria-label="Back to top"><i data-icon="arrow-up"></i></a></div></footer>
+<dialog id="panel" aria-labelledby="dialogTitle"><div id="panelBody"></div></dialog>
+<div id="notice" role="status"></div>
+</body></html>
