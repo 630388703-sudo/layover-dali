@@ -10,6 +10,7 @@
   <link rel="preload" href="./assets/dm.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./site.css">
   <script src="./icons.js" defer></script>
+  <script src="./language.js" defer></script>
   <script src="./site.js" defer></script>
 </head>
 <body>
@@ -19,7 +20,10 @@
   <nav id="navigation" aria-label="Main">
    <a href="#rail">Find a jacket</a><a href="#how">How it works</a><a href="#popup">Dali pop-up</a><button data-go="host">Host desk</button>
   </nav>
+  <div class="navtools">
+  <button type="button" class="lang" data-lang aria-label="Switch to Chinese">中文</button>
   <button class="passes" data-go="passes"><i data-icon="ticket"></i> My passes <span id="count" hidden></span></button>
+  </div>
   <button id="menu" class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i data-icon="menu"></i></button>
 </div></header>
 <main id="main">
@@ -40,11 +44,12 @@
  <div class="arrival"><div class="wrap strip"><strong><i data-icon="store"></i> Old Town Hostel</strong><span><i data-icon="clock-3"></i> Desk hours&nbsp; 08:00 – 20:00</span><span><i data-icon="shirt"></i> Free to take &amp; share</span><button data-go="desk">Desk details <i data-icon="arrow-up-right"></i></button></div></div>
  <section class="wrap section" id="rail">
    <div class="headline"><h2>On the rail</h2><div id="filters" role="group" aria-label="Filter by size"></div></div>
+   <div class="railtools"><span id="inventory" aria-live="polite"></span><button class="link" data-go="compare"><i data-icon="ruler"></i> Compare fit</button><button class="link" id="saved" aria-pressed="false"><i data-icon="heart"></i> Saved</button></div>
    <div id="items" aria-live="polite"></div>
    <div class="railinfo"><p><i data-icon="info"></i> Interactive prototype. Bookings stay on this device. No real hostel is contacted.</p><button class="link" data-go="offer">Add a jacket <i data-icon="plus"></i></button></div>
  </section>
  <section id="how"><div class="wrap section">
-   <h2>How it works</h2>
+   <div class="headline"><h2>How it works</h2><button class="btn outline" data-go="journey">Follow jacket 07 <i data-icon="arrow-right"></i></button></div>
    <div class="trio">
     <article><div class="mark"></div><h3>Leave it before checkout</h3><p>Tell the desk about the fit and last wash. Agree on a pickup deadline and what happens if no one comes.</p></article>
     <article><div class="mark"></div><h3>Meet at the rail</h3><p>Book a time, show your code and try the jacket on. If it doesn’t fit, release it for someone else.</p></article>
@@ -56,6 +61,15 @@
     <div id="views" role="group" aria-label="Choose a view"></div>
    </div>
    <figure><img id="venue" alt="Concept model of the outdoor Dali pop-up" src="./assets/entrance.png" loading="lazy"><figcaption id="caption"></figcaption></figure>
+ </section>
+ <section class="wrap questions">
+   <div><h2>Before you go</h2><img src="./assets/traveller.png" alt="" loading="lazy"></div>
+   <div>
+    <details><summary>Do I need to swap a jacket to take one?</summary><p>No. You can take a jacket for free, even if you have nothing to leave. Each handover happens at the hostel desk.</p></details>
+    <details><summary>How do I check the size and condition?</summary><p>Lay a jacket you like flat and measure between the armpits. Use Compare fit to see the difference. Check the wash date and visible wear before you book.</p></details>
+    <details><summary>What if I miss my fitting?</summary><p>You can change the time or cancel from My passes. The host can release a missed slot so someone else can try the jacket.</p></details>
+    <details><summary>What happens to an unclaimed jacket?</summary><p>Choose a return or a donation when you drop it off. Staff only arrange a donation with your permission and a confirmed local partner.</p></details>
+   </div>
  </section>
 </main>
 <footer><div class="wrap"><a class="logo" href="#top">LAYOVER<span> »</span></a><p>Clothing exchange concept · Dali</p><button data-go="reset">Reset demo</button><a href="#top" aria-label="Back to top"><i data-icon="arrow-up"></i></a></div></footer>

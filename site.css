@@ -105,4 +105,47 @@ fieldset{padding:0;margin:12px 0;border:0}.tick{display:flex;gap:10px;font-weigh
  #panelBody{padding:18px 20px 24px}dialog h2{font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.navtools,.lang,.railtools,.save,.steps{display:flex;align-items:center}
+.navtools{gap:18px;white-space:nowrap}
+.lang,.top button.lang{color:var(--wine);height:38px;min-width:46px;border-radius:20px;justify-content:center;font-size:14px;font-weight:750;border:1px solid var(--line);background:transparent}
+.lang:hover{background:var(--lemon)}
+.top button.lang{margin-left:auto;margin-right:12px;height:34px}
+.top>span{margin-left:14px}
+.railtools{margin-top:24px;gap:24px;color:var(--rust)}
+.railtools>span{margin-right:auto}.railtools .link{min-height:34px;font-size:15px}
+.railtools .link:hover{text-decoration:underline;text-underline-offset:4px}
+.item{position:relative}.product{display:block;width:100%}
+.item:nth-child(3n + 2) .photo{background:#e6eaee}
+.item:nth-child(3n) .photo{background:#f9dfca}
+.save{position:absolute;right:14px;top:12px;justify-content:center;width:40px;height:40px;color:var(--wine);background:var(--paper);border-radius:50%}
+.save:hover{background:var(--sun)}[aria-pressed=true] .ico{fill:currentColor}
+#views [aria-pressed=true] .ico{fill:none}
+.empty{grid-column:1/-1;padding:25px 0}.empty .actions{margin-top:22px}
+.story{display:flex;justify-content:space-between;align-items:center;background:var(--sun);border-radius:19px;color:var(--wine);padding:15px;font-size:24px;letter-spacing:-.04em}
+.story em{font-size:14px;font-weight:800}.story .jacket{width:min(35%,125px)}
+.steps{gap:7px;margin:20px 0 25px}.steps span{height:4px;background:var(--line);flex:1;border-radius:2px}.steps .on{background:var(--wine)}
+.stub{box-shadow:0 6px 14px -2px #64290735}.ticketrow b{overflow-wrap:anywhere;max-width:62%}
+.questions{display:grid;grid-template-columns:38% 56%;gap:6%;padding:70px 0 90px;border-top:1px solid var(--line)}
+.questions img{display:block;width:90px;margin-top:24px}
+.questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:clamp(17px,1.45vw,21px);font-weight:710;color:var(--wine);padding:19px 0;cursor:pointer;list-style:none;letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}.questions summary::after{content:'+';font-size:25px;color:var(--wine)}
+.questions details[open] summary::after{content:'−'}.questions details{border-bottom:1px solid var(--line)}
+.questions details p{margin-bottom:20px;line-height:1.64;max-width:58ch}
+:lang(zh-CN) body{font-family:DM,'PingFang SC','Microsoft YaHei',sans-serif}
+html:lang(zh-CN) :is(h1,h2,h3,.row b){letter-spacing:-.035em;line-height:1.15}
+html:lang(zh-CN) h1{font-size:clamp(44px,6.05vw,87px)}
+html:lang(zh-CN) h1 span{white-space:nowrap}
+html:lang(zh-CN) .intro p{line-height:1.75}
+html:lang(zh-CN) .stamp svg{font-size:14px}
+@media(max-width:1150px){.nav,.navtools{gap:12px}.nav nav{gap:1.8vw}.nav .passes{padding:0 14px}}
+@media(min-width:761px) and (max-width:915px){.nav .logo{font-size:28px}.nav .passes{padding:0 12px;font-size:14px}.nav nav{font-size:13px;gap:10px}.nav,.navtools{gap:9px}.nav .passes svg{display:none}}
+@media(max-width:760px){
+ .questions{grid-template-columns:1fr;gap:18px;padding:42px 0 55px}.questions>div:first-child{display:flex;align-items:center;justify-content:space-between}.questions img{width:58px;margin:0}.questions h2{font-size:36px}
+ .railtools{font-size:13px;gap:15px;flex-wrap:wrap}.railtools .link{gap:5px;font-size:13px}
+ .nav,.navtools{gap:10px}.nav .passes{padding:0 12px}.lang{font-size:13px;min-width:41px;height:36px}
+ html:lang(zh-CN) h1{font-size:clamp(44px,13.5vw,75px)}
+ .story{font-size:21px}.ticketrow{font-size:14px}.stub strong{font-size:37px}
+}
+@media(max-width:420px){.nav .passes svg{display:none}.nav .passes{gap:5px}.nav .logo{font-size:27px}.nav,.navtools{gap:8px}}
+@media(max-width:360px){.nav .logo{font-size:24px}.nav .passes{font-size:13px;padding:0 9px}.nav,.navtools{gap:6px}.railtools>span{width:100%}.railtools{gap:4px 20px}#filters button{padding:8px 10px}.nav .lang{min-width:38px}}
 
