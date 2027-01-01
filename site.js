@@ -28,16 +28,14 @@ el('header').onclick=e=>{if(e.target.closest('nav')||e.target.closest('a'))menu(
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 function save(){try{localStorage.setItem(key,JSON.stringify(stock))}catch{message('Changes will last for this visit only.')}render()}
 function message(m){el('#notice').textContent=m;translate(el('#notice'));clearTimeout(timer);timer=setTimeout(()=>{el('#notice').textContent=''},3600)}
-const stops=[
- ['11:30','Leave a jacket','A remote worker is packing for a warmer city. The rain jacket still fits, but the cabin bag is full.'],
- ['12:00','At the hostel desk','The host checks the cuffs and last wash, attaches tag DALI 07 and agrees to hold the jacket until 20:00.'],
- ['15:00','Reserve a fitting time','Another traveller spots the jacket between meetings and books a fitting for after work.'],
- ['18:00','Try it on','The traveller shows a pickup code, tries the jacket over a jumper and decides to take it.'],
- ['+1','One day later','A quick check-in asks if the jacket was worn. Only the new wearer can confirm that.']
-];
+const freeHangers=()=>Math.max(0,5-stock.filter(x=>['pending','ready','booked'].includes(x.state)).length);
 let savedOnly=false,measure=54;
 el('#saved').onclick=()=>{savedOnly=!savedOnly;render()};
 function render(){
+ const free=freeHangers();
+ el('.hangers').innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(i<5-free?'occupied':'vacant')+'"></span>').join('');
+ el('#space').textContent=free+' of 5 hangers free';
+ el('#spaceNote').textContent=free?'Leave a clean jacket before noon. The desk holds it until the time you agree.':'All five spots are in use. Check again after a pickup.';
  const list=stock.filter(a=>a.state==='ready'&&(filter==='All sizes'||a.size===filter)&&(!savedOnly||a.saved));
  const count=stock.filter(a=>a.state==='booked'||a.state==='pending').length;
  el('#count').hidden=!count;el('#count').textContent=count;
@@ -56,7 +54,7 @@ function show(title,body,back='',id='',form){
 function single(a,go){return '<button class="rack-button" '+action(go,a.id)+'>'+art(a)+'<span><b>'+itemName(a)+' · '+a.size+'</b><small>'+tag(a)+' · '+states[a.state]+'</small></span>'+icon('chevron-right')+'</button>'}
 function options(label,name,values){return '<label>'+label+'<select required name="'+name+'">'+values.map(v=>'<option value="'+esc(v)+'">'+v+'</option>').join('')+'</select></label>'}
 function offer(){
- if(stock.filter(a=>a.state==='pending'||a.state==='ready'||a.state==='booked').length>=5)return show('The rail is full','<p>There are five hangers at this desk. Check back after a pickup or take the jacket with you.</p>'+btn('My passes','passes'));
+ if(!freeHangers())return show('The rail is full','<p>There are five hangers at this desk. Check back after a pickup or take the jacket with you.</p>'+btn('My passes','passes'));
  show('Pass on a jacket','<p class="muted">Old Town Hostel · Drop it off before noon. Please bring a clean, dry jacket. Choose the closest style. Photos are illustrative.</p><form>'+options('Jacket style','kind',names)+'<div class="pair">'+options('Label size','size',['M','S','L','XL'])+'<label>Chest width (cm)<input type="number" name="width" value="54" required min="20" max="110"></label></div><label>Visible wear<input required name="note" maxlength="75" placeholder="Small mark on cuff, or none"></label>'+options('Last washed','wash',['Today','Yesterday','Two days ago','Within the last week'])+options('Keep at the desk until','limit',['20:00','19:00'])+options('If nobody collects it','plan',['Return to owner','Donate to a local partner'])+'<label class="tick"><input type="checkbox" required>I agree to this deadline and the plan above.</label>'+submit('Create drop-off pass')+'</form>','',null,d=>{
   if(!d.note.trim()){el('#error').textContent=tr('Describe any wear or enter “none”.');return}
   const a={...d,id:Math.max(...stock.map(x=>x.id))+1,kind:names.indexOf(d.kind),state:'pending',owner:true};stock.push(a);save();go('pass',a.id);
@@ -89,18 +87,15 @@ function go(g,id){
     return '<button class="rack-button" '+action('detail',x.id)+'>'+art(x)+'<span><b>'+itemName(x)+' · '+x.size+' · '+x.width+' cm</b><small>'+(diff===0?'Same width':Math.abs(diff)+' cm '+(diff>0?'wider':'narrower'))+'</small></span>'+icon('chevron-right')+'</button>';
   }).join('')||'<p>No jackets available right now.</p>')+'<p class="muted">Measurements are flat widths. Allow room for layers and try on before taking a jacket.</p>'+btn('Measure again','compare','',true),'compare')
  }
- case 'journey':{
-   const step=Number(id)||0;
-   const [at,label,desc]=stops[step];
-   return show('One jacket, two travellers','<div class="story"><b>'+at+'</b>'+art(stock[0])+'<em>DALI 07</em></div><div class="steps">'+stops.map((_,i)=>'<span class="'+(i<=step?'on':'')+'"></span>').join('')+'</div><h3>'+label+'</h3><p>'+desc+'</p>'+(step===4?btn('Check the rail','browse'):btn('Next stop','journey',step+1))+(step?btn('Previous stop','journey',step-1,true):''))
- }
+ case 'journey':return itinerary.advance();
+ case 'checklist':return packingList();
  case 'save':{
    if(!a)return;
    a.saved=!a.saved;save();
    (el('.save[data-id="'+a.id+'"]')||el('#saved')).focus({preventScroll:true});return;
  }
  case 'close':modal.close();return;
- case 'desk':return show('Old Town Hostel','<p>Look for the yellow hangtag by the café entrance. The mirror and pickup rail are beside reception.</p>'+info('Location','Dali Old Town')+info('Front desk','08:00 – 20:00')+info('Drop-off','Before 12:00')+info('Open hangers',Math.max(0,5-stock.filter(x=>['pending','ready','booked'].includes(x.state)).length))+'<p class="muted">This is a simulated hostel for the design prototype.</p>'+btn('Pass on a jacket','offer')+btn('Browse jackets','browse','',true));
+ case 'desk':return show('Old Town Hostel','<p>Look for the yellow hangtag by the café entrance. The mirror and pickup rail are beside reception.</p>'+info('Location','Dali Old Town')+info('Front desk','08:00 – 20:00')+info('Drop-off','Before 12:00')+info('Open hangers',freeHangers())+'<p class="muted">This is a simulated hostel for the design prototype.</p>'+btn('Pass on a jacket','offer')+btn('Browse jackets','browse','',true));
  case 'browse':filter='All sizes';savedOnly=false;render();modal.close();location.hash='rail';el('#rail').scrollIntoView();return;
  case 'offer':return offer();
  case 'passes':{
@@ -134,11 +129,23 @@ function go(g,id){
  case 'deadline':return show('After '+a.limit,info('Agreed plan',a.plan)+'<p>Remove the listing. Only transfer the jacket after the owner agrees and a partner confirms they can collect it.</p>'+btn(a.plan==='Return to owner'?'Set aside for return':'Confirm partner acceptance','end',id)+btn('Keep on the rail','host','',true),'staff',id);
  case 'end':if(a.state==='ready'){a.state=a.plan==='Return to owner'?'returned':'donation';save()}return go('host');
  case 'reset':return show('Start the demo over?','<p>This clears the demo offers, reservations, saved items and feedback on this device.</p>'+btn('Reset demo','clear')+btn('Keep my passes','close','',true));
- case 'clear':stock=seed();filter='All sizes';savedOnly=false;save();modal.close();message('The demo is ready.');return;
+ case 'clear':stock=seed();filter='All sizes';savedOnly=false;packingChecks.clear();itinerary.reset();save();modal.close();message('The demo is ready.');return;
  }
 }
 const views=[['Entrance','entrance','Arrive with your luggage and follow the hanger to reception.'],['Try-on rail','rail','Check the tag, compare sizes and try the jacket on inside.'],['Café and workspace','venue','The left path leads to coffee. The right leads to desks for remote work.']];
-function view(i){el('#views').innerHTML=views.map(([label],j)=>'<button data-view="'+j+'" aria-pressed="'+(i===j)+'">'+label+icon('arrow-right')+'</button>').join('');el('#venue').src='./assets/'+views[i][1]+'.png';el('#caption').textContent=views[i][2];translate(el("#popup"))}
+function view(i){
+ el('#views').innerHTML=views.map(([label],j)=>'<button data-view="'+j+'" aria-pressed="'+(i===j)+'">'+label+icon('arrow-right')+'</button>').join('');
+ const picture=el('#venue');
+ const src='./assets/'+views[i][1]+'.png';
+ if(picture.getAttribute('src')!==src){
+  picture.onload=()=>{
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    picture.animate([{opacity:.5,transform:'scale(1.06)'},{opacity:1,transform:'scale(1)'}],{duration:430,easing:'ease-out'});
+  };
+  picture.src=src;
+ }
+ el('#caption').textContent=views[i][2];translate(el("#popup"))
+}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go)go(b.dataset.go,b.dataset.id);

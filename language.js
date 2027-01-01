@@ -1,6 +1,50 @@
 'use strict';
 // UI text is bilingual. Form values and guest-written notes stay in the original language.
 const zh = {
+'Jacket 07':'07 号外套',
+'Leave a clean jacket before noon. The desk holds it until the time you agree.':'请在中午前送来干净的外套，前台会保管到约定时间。',
+'All five spots are in use. Check again after a pickup.':'五个挂位都已占用，等有旅人取件后再来看看。',
+'Packing checklist':'寄放清单',
+'Before you take a jacket to the front desk':'把外套交给前台之前，先检查这五项。',
+'Empty the pockets and remove personal items.':'清空口袋，取走随身物品。',
+'Check the zip and cuffs. Note any marks or tears.':'检查拉链与袖口，记下污渍或破损。',
+'Bring it clean and dry. Remember the last wash date.':'洗净晾干，记下上次清洗的日期。',
+'Measure the chest width with the jacket flat.':'将外套平铺，量好胸宽。',
+'Choose a deadline and a plan if nobody collects it.':'定好领取期限，想好无人领取时怎么办。',
+'Two guests, one rain jacket. Choose an ending to see what changes at the hostel.':'一件防雨夹克，两位旅人。换个结局，看看前台会如何处理。',
+'Play route':'播放旅程','Pause route':'暂停播放','Replay route':'重新开始','Choose an ending':'选择结局','Choose a stop':'选择一站','Next day':'次日',
+'Wrong fit':'不合身','Missed fitting':'错过试穿','Unclaimed':'无人领取','No reply':'未回复',
+'At the desk, the traveller shows code 4826. The host finds tag 07. The jacket fits over a jumper, so the traveller takes it.':'旅人出示取件码 4826，前台找到挂着 07 号吊牌的夹克。套在毛衣外面刚好，旅人就带走了它。',
+'Out in the rain':'穿着它出门',
+'On the walk to a café, the new owner wears the jacket. They open their pass and tap “Yes, I wore it.”':'去咖啡馆的路上下起了雨。新主人穿上这件夹克，打开凭证点了“穿过了”。',
+'Too tight at the shoulders':'肩膀有点紧',
+'The sleeves are long enough, but the jacket pulls across the back. The traveller decides to leave it.':'袖子够长，后背却有点绷。旅人决定把夹克留在这里。',
+'Back on the rail':'重新上架',
+'The guest releases the booking. Another traveller can reserve a fitting before the 20:00 deadline.':'旅人取消预约，在晚上八点截止前，其他人还能预约试穿。',
+'A meeting runs late':'会议延长了',
+'The traveller can still change the time in My passes or cancel so someone else gets the slot.':'旅人可以在“我的凭证”里改约，也可以取消，把时段让给别人。',
+'The slot ends':'试穿时段结束',
+'The guest missed the 30-minute fitting. Staff release the reservation and the old code stops working.':'旅人错过了半小时的试穿时段。前台重新开放预约，原取件码随即失效。',
+'Still on the rail':'还挂在衣架上',
+'Nobody has reserved the jacket. The owner’s instructions stay with tag 07.':'还没有人预约，前台保留着与 07 号吊牌对应的到期处理约定。',
+'An hour to go':'还剩一小时',
+'The host checks the agreed deadline. A donation needs permission from the owner and a partner who can take the jacket.':'前台核对寄放期限。捐赠需要原主同意，也需要有合作方确认接收。',
+'Closing time':'寄放到期',
+'The listing closes. Staff follow the agreed plan, either holding the jacket for its owner or handing it to a confirmed partner.':'外套下架。根据事先约定，前台保留外套等待原主取回，或转交给已确认接收的合作方。',
+'Did it get worn?':'后来穿过吗？',
+'The guest hasn’t answered. The pass shows a pickup, but wear stays unconfirmed. They can still reply later.':'旅人尚未回复。凭证上记录了领取，穿着情况仍待确认，之后也可以补充反馈。',
+'Living out of a bag':'行李箱里的生活',
+'Three digital nomads told us what makes a jacket worth carrying to the next city.':'三位数字游民分享了他们的取舍。什么样的外套值得带去下一座城市？',
+'Traveller interviews':'旅人访谈','Time':'时间','Cost':'费用','Giving':'赠送',
+'No time to list a coat':'赶路时，哪有空挂二手',
+'One traveller wanted to hand a coat straight to the next guest. Taking photos, answering messages and mailing it would take too long.':'一位旅人想把大衣直接留给下一位住客。拍照、回消息、寄快递，实在太花时间。',
+'The hostel can hold it between checkout and the next guest’s arrival.':'青旅前台可以暂存衣服，补上退房和下一位住客到店之间的时间差。',
+'Is it worth sending?':'这件衣服值得寄吗？',
+'One traveller found that sorting, washing and shipping clothes could cost more than selling them would bring in. She wanted a local collection point.':'一位旅人觉得，整理、清洗和寄送的成本可能超过卖衣服的收入。她希望当地能有方便的回收点。',
+'The front desk records the last wash and checks the condition before putting the jacket on the rail.':'前台记录清洗时间、查看衣况，确认后直接在本地上架。',
+'An awkward offer':'送衣服也有点尴尬',
+'A third traveller worried that a friend might feel obliged to accept unwanted clothes. Selling online could mean negotiating a return after leaving town.':'另一位旅人担心朋友碍于情面收下不想要的衣服。要是在网上卖，离开后可能还得处理退货。',
+'A guest can try the jacket on, then put it back without having to explain.':'在青旅里，住客可以先试穿，不合适就放回衣架，不需要解释。',
 'Skip to content':'跳到正文','Layover home':'Layover 首页','Main':'主导航','Menu':'菜单','Find a jacket':'找件外套','How it works':'使用指南','Dali pop-up':'大理快闪店','Host desk':'前台管理','My passes':'我的凭证','Dali Old Town, China':'中国 · 大理古城',
 'One more stop':'让外套','for your':'去往','jacket.':'下一站',
 'Moving on? Leave a jacket at the hostel desk. The next guest can try it on after you’ve checked out.':'准备出发了？把穿不上的外套留在青旅前台。即使你已经退房，下一位旅人也能来试穿。',
@@ -41,6 +85,7 @@ function tr(s){
  let v=Object.hasOwn(zh,k)?zh[k]:undefined;
  if(v===undefined){
   v=k.replace(/^Size (S|M|L|XL)$/,'尺码 $1')
+    .replace(/^(\d+) of 5 hangers free$/,'还剩 $1 个空挂位，共 5 个')
     .replace(/^(\d+) cm chest width · Available until (.+)$/,'胸宽 $1 厘米 · 可领至 $2')
     .replace(/^(\d+) jackets? available$/,'可预约 $1 件')
     .replace(/^(\d+) saved jackets?$/,'已收藏 $1 件')
