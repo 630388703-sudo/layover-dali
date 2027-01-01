@@ -55,13 +55,13 @@ h2{font-size:clamp(44px,4.3vw,67px);letter-spacing:-.065em}
 .product{text-align:left}.photo{background:#f7eedc;position:relative;aspect-ratio:1.25;display:grid;place-items:center;overflow:hidden;border-radius:18px}
 .product:first-child .photo{background:#ffedaa}
 .product:nth-child(3n) .photo{background:#fae1cd}
-.jacket,.mark{display:block;background-image:url(./assets/jackets.png);width:62%;aspect-ratio:1;background-position:var(--pos) center;background-size:300% auto;background-repeat:no-repeat;transition:transform .35s}
+.jacket,.mark{display:block;background-image:url(./assets/jackets.webp);width:62%;aspect-ratio:1;background-position:var(--pos) center;background-size:300% auto;background-repeat:no-repeat;transition:transform .35s}
 .product:hover .jacket{transform:rotate(-5deg) scale(1.05)}
 .photo em{position:absolute;left:16px;top:15px;color:var(--wine);font-size:13px;font-weight:700;background:#fffcf4;border-radius:50px;padding:5px 12px;font-style:normal}
 .product .row{margin:18px 0 5px}.row b,h3{font-size:clamp(19px,1.7vw,25px);letter-spacing:-.04em;color:var(--wine)}
 .product .row svg{width:26px;height:26px}.product small,.muted,figcaption,.railinfo p{font-size:14px;color:#70595a}.railinfo p,.link{gap:8px}.link{color:var(--wine);font-weight:720;white-space:nowrap}
 #how{background:#fff1b7}.trio{margin:44px 0 0;gap:6%}
-.mark{width:113px;background-image:url(./assets/marks.png);margin:0 0 18px -6px}
+.mark{width:113px;background-image:url(./assets/marks.webp);margin:0 0 18px -6px}
 article:nth-child(2) .mark{--pos:50%}article:nth-child(3) .mark{--pos:100%}article:first-child .mark{--pos:0%}
 h3{margin-bottom:14px;font-weight:730}
 .venue{display:grid;grid-template-columns:38% 56%;gap:6%;align-items:center}

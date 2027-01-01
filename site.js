@@ -136,7 +136,7 @@ const views=[['Entrance','entrance','Arrive with your luggage and follow the han
 function view(i){
  el('#views').innerHTML=views.map(([label],j)=>'<button data-view="'+j+'" aria-pressed="'+(i===j)+'">'+label+icon('arrow-right')+'</button>').join('');
  const picture=el('#venue');
- const src='./assets/'+views[i][1]+'.png';
+ const src='./assets/'+views[i][1]+'.webp';
  if(picture.getAttribute('src')!==src){
   picture.onload=()=>{
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
